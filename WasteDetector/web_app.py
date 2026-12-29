@@ -257,8 +257,13 @@ class FasterRCNNDetector:
                     try:
                         if not os.path.exists(self.weights_path):
                             raise FileNotFoundError(f"Faster R-CNN weights not found at {self.weights_path}")
-                        
-                        ckpt = torch.load(self.weights_path, map_location=self.device)
+                        with open(self.weights_path, "rb") as f:
+                            if b"git-lfs.github.com/spec/v1" in f.read(128):
+                                raise RuntimeError(
+                                    f"Faster R-CNN weights at {self.weights_path} is a Git LFS pointer (134 bytes), not the actual 333 MB model weights."
+                                )
+
+                        ckpt = torch.load(self.weights_path, map_location=self.device, weights_only=False)
                         num_classes = ckpt.get("num_classes", 78)
                         if "classes" in ckpt and len(ckpt["classes"]) > 0:
                             self.class_names = ckpt["classes"]
@@ -588,7 +593,7 @@ def run_all_three_models(frame, conf=0.20):
             consensus_top["value"],
             consensus_top["hazard"],
             res_v8.get("annotated_frame", frame),
-            f"Audited by 3 Models: YOLOv8 ({res_v8_clean['count']}), YOLOv5 ({res_v5_clean['count']}), Faster R-CNN ({res_frcnn_clean['count']})"
+            f"Audited by 3 Models: YOLOv8 ({res_v8_clean.get('count', 0)}), YOLOv5 ({res_v5_clean.get('count', 0)}), Faster R-CNN ({res_frcnn_clean.get('count', 0)})"
         )
 
     return {
