@@ -211,7 +211,7 @@ Artifact: [`WasteDetector/runs/detect/train-8/confusion_matrix_normalized.png`](
 
 | Deployment Scenario | Target Hardware | Recommended Model | Operational Justification |
 | :--- | :--- | :--- | :--- |
-| **Interactive Web App & Live Webcam Stream** | Local PC / Web Server (RTX 4050 / CPU) | **YOLOv8n (50 Epochs)** | Optimal 65+ FPS real-time fluidity with 65.1% mAP@50 and 72.0% Precision. Active in `web_app.py` & `streamlit_app.py`. |
+| **Interactive Web App & Live Webcam Stream** | Local PC / Web Server (RTX 4050 / CPU) | **YOLOv8n (50 Epochs)** | Optimal 65+ FPS real-time fluidity with 65.1% mAP@50 and 72.0% Precision. Active in `web_app.py`. |
 | **Edge Embedded Sorting / Conveyor Microcontroller** | Raspberry Pi 4/5, Jetson Orin Nano, Mobile Phone | **YOLOv5n / YOLOv8n (FP16/INT8)** | Ultra-compact 5.3–6.5 MB weight footprint, minimal 1.8 GB RAM usage, preventing thermal throttling. |
 | **Forensic Facility Audit & Hazardous Compliance** | High-VRAM Industrial Server / Cloud GPU | **Faster R-CNN (ResNet-50)** | Deep two-stage RoIAlign eliminates false positives on hazardous items, ensuring 100% regulatory compliance. |
 
@@ -226,7 +226,7 @@ Artifact: [`WasteDetector/runs/detect/train-8/confusion_matrix_normalized.png`](
 * **Model 2 (YOLOv8n - 50 Ep Production):**
   * Training Script: [`WasteDetector/Train_EWaste.py`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/Train_EWaste.py)
   * Checkpoint: [`WasteDetector/runs/detect/train-8/weights/best.pt`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/runs/detect/train-8/weights/best.pt) (6.5 MB)
-  * Active Deployments: [`web_app.py`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/web_app.py) & [`streamlit_app.py`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/streamlit_app.py)
+  * Active Deployment: [`WasteDetector/web_app.py`](WasteDetector/web_app.py)
 * **Model 3 (Faster R-CNN):**
   * Training Script: [`WasteDetector/Train_FasterRCNN.py`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/Train_FasterRCNN.py)
   * Checkpoint: [`WasteDetector/runs/faster_rcnn/weights/best.pth`](file:///d:/e%20waste%20project/WasteDetector-main/WasteDetector/runs/faster_rcnn/weights/best.pth) (333.1 MB)

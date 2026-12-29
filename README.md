@@ -28,7 +28,7 @@ For full quantitative benchmarks, loss curves, precision-recall curves, and depl
   - Mobile capture & desktop sync (`/mobile`, `/api/mobile_upload`, `/api/desktop_sync`)
 - **Environmental Impact & Recycling Reports:** Uses **Google Gemini** (`google-genai`, `gemini-2.5-flash`) when `GEMINI_API_KEY` is configured—exclusively for generating markdown environmental & regulatory compliance reports from detected classes—with a built-in technical fallback report generator when no API key is set.
 - **Scan Inventory Log:** Persists scan results and annotated snapshots to `inventory.json` and `WasteDetector/static/uploads/`.
-- **Dual UIs:** Includes both the primary **Flask Web Dashboard** (`web_app.py`) and an alternative **Streamlit Dashboard** (`streamlit_app.py`).
+- **Web Dashboard UI:** Powered by the **Flask Tri-Model Web Dashboard** (`WasteDetector/web_app.py`) with live video streaming and mobile capture sync.
 
 ---
 
@@ -39,14 +39,12 @@ Ewaste-dection-trimodel/
 ├── MODELS_ANALYSIS.md                  # Detailed 3-model evaluation & architectural report
 ├── MODELS_ANALYSIS.docx                # Formatted Word benchmark report with figures
 ├── start_web_app.bat                   # Windows launcher for Flask Tri-Model Web Dashboard
-├── start_streamlit_app.bat             # Windows launcher for Streamlit Tri-Model Dashboard
 ├── start_training_yolov5.bat           # Start YOLOv5 training
 ├── resume_training_yolov5.bat          # Resume YOLOv5 training
 ├── start_training_faster_rcnn.bat      # Start Faster R-CNN training
 ├── resume_training_faster_rcnn.bat     # Resume Faster R-CNN training
 └── WasteDetector/
     ├── web_app.py                      # Main Flask backend & tri-model inference server
-    ├── streamlit_app.py                # Alternative Streamlit tri-model UI
     ├── requirements.txt                # Python dependencies
     ├── data.yaml                       # 77-class dataset configuration
     ├── Train_EWaste.py                 # YOLOv8n training script
@@ -57,6 +55,7 @@ Ewaste-dection-trimodel/
     ├── Evaluate_FasterRCNN.py          # Faster R-CNN COCO/VOC mAP evaluation script
     ├── Predict_FasterRCNN.py           # Faster R-CNN inference script
     ├── dataset_faster_rcnn.py          # PyTorch Dataset loader for Faster R-CNN
+    ├── generate_comprehensive_model_analysis_doc.py  # Benchmark .docx report generator
     ├── templates/
     │   ├── index.html                  # Tri-Model Web Dashboard UI
     │   └── mobile.html                 # Mobile camera capture UI
@@ -110,7 +109,6 @@ export GEMINI_API_KEY="your-api-key"
 
 ## Running the Application
 
-### Option A: Flask Tri-Model Web Dashboard (Primary)
 From the repository root on Windows, run `start_web_app.bat`, or launch directly:
 
 ```bash
@@ -119,14 +117,6 @@ python web_app.py
 ```
 
 Open **http://localhost:5000** in your browser.
-
-### Option B: Streamlit Tri-Model Dashboard
-From the repository root on Windows, run `start_streamlit_app.bat`, or launch directly:
-
-```bash
-cd WasteDetector
-streamlit run streamlit_app.py
-```
 
 ---
 

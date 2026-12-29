@@ -411,7 +411,7 @@ def create_comprehensive_document(output_path, base_dir):
 
     deployment_matrix = [
         ["Deployment Scenario", "Target Hardware", "Recommended Model", "Operational Justification"],
-        ["Interactive Web App & Live Webcam Stream", "Local Laptop / Web Server (RTX 4050 / CPU)", "YOLOv8n (50 Epochs)", "Optimal 65+ FPS real-time fluidity with high 65.1% mAP@50 and 72.0% Precision. Active in web_app.py and streamlit_app.py."],
+        ["Interactive Web App & Live Webcam Stream", "Local Laptop / Web Server (RTX 4050 / CPU)", "YOLOv8n (50 Epochs)", "Optimal 65+ FPS real-time fluidity with high 65.1% mAP@50 and 72.0% Precision. Active in web_app.py."],
         ["Edge Embedded Sorting / Conveyor Microcontroller", "Raspberry Pi 4/5, Jetson Orin Nano, Mobile Phone", "YOLOv5n / YOLOv8n (FP16/INT8)", "Ultra-compact 5.3–6.5 MB model weight footprint, minimal 1.8 GB RAM usage, preventing thermal throttling on passive cooling."],
         ["Forensic Facility Audit & Hazardous Compliance", "Industrial Server / Cloud High-VRAM GPU", "Faster R-CNN (ResNet-50)", "Deep two-stage RoIAlign eliminates false positives on hazardous items, ensuring 100% regulatory compliance in certified dismantling facilities."]
     ]
